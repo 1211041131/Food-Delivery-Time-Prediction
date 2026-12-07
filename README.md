@@ -1,132 +1,60 @@
-# 🛵 Food Delivery Time Prediction
+# Food Delivery Time Prediction
 
-An end-to-end Machine Learning project that predicts food delivery time based on delivery partner characteristics, order details, geographical distance, traffic density, and weather conditions.
+A machine learning project that predicts how many minutes a food delivery will take, using details about the delivery partner, the order, distance, traffic and weather.
 
-## 🚀 Live Demo
+**Live app:** [Food Delivery Time Predictor](https://food-delivery-time-prediction-zyuafm2wh5eimztskbrxgt.streamlit.app/)
 
-Live Demo
+## About
 
-[Launch Food Delivery Time Predictor](https://food-delivery-time-prediction-zyuafm2wh5eimztskbrxgt.streamlit.app/)
+Delivery platforms need good time estimates to keep customers informed and plan their operations. In this project I compared a few regression models and used a tuned XGBoost model in a Streamlit app.
 
-## 📌 Project Overview
+## Dataset
 
-Accurate delivery time estimation is important for food delivery platforms to improve customer satisfaction and operational efficiency.
-s
-This project uses machine learning regression algorithms to estimate delivery duration in minutes. The final optimized XGBoost model is integrated into an interactive Streamlit web application.
+Zomato Delivery Operations Analytics from Kaggle, with 45,584 records before cleaning. The target is delivery time in minutes.
 
-## 🎯 Project Objectives
+## What I did
 
-- Perform exploratory data analysis to understand delivery patterns.
-- Clean and preprocess real-world delivery data.
-- Engineer meaningful features from geographical and temporal information.
-- Compare multiple machine learning regression algorithms.
-- Optimize model performance using hyperparameter tuning.
-- Build an interactive web application for delivery time prediction.
+- Cleaned the data, handled missing values and explored delivery patterns
+- Calculated distance from coordinates using the Haversine formula
+- Extracted the order hour and added a weekend flag
+- Used ordinal encoding for traffic density and one-hot encoding for other categorical columns
+- Trained and compared regression models
+- Tuned XGBoost using RandomizedSearchCV with 5-fold cross-validation
+- Built the Streamlit app, keeping the feature order the same as in training
 
-## 📊 Dataset
+The model takes 13 input features, which become 26 after encoding.
 
-**Dataset:** Zomato Delivery Operations Analytics
+## Results
 
-**Source:** Kaggle
+I tried Linear Regression, Decision Tree, Random Forest and XGBoost.
 
-**Original dataset size:** 45,584 records
-
-**Target variable:** Delivery time in minutes.
-
-## ⚙️ Machine Learning Workflow
-
-1. Data Collection
-2. Data Cleaning
-3. Exploratory Data Analysis (EDA)
-4. Feature Engineering
-5. Categorical Encoding
-6. Train-Test Split and Preprocessing
-7. Model Training
-8. Model Evaluation
-9. Hyperparameter Tuning
-10. Streamlit Integration
-
-## 🧠 Feature Engineering
-
-- Calculated geographical distance using the Haversine formula.
-- Extracted order hour from order timestamps.
-- Created a weekend indicator from order dates.
-- Applied ordinal encoding to traffic density.
-- Applied one-hot encoding to categorical features.
-- Handled missing values.
-- Maintained consistent feature ordering during inference.
-
-The model uses 13 input features, transformed into 26 features after encoding.
-
-## 🤖 Machine Learning Models
-
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-- XGBoost Regressor
-
-## 📈 Model Performance
-
-| Model | Test RMSE | Test R² |
+| Model | Test RMSE (min) | Test R² |
 |---|---:|---:|
-| Decision Tree | 11.278 min | -0.4419 |
-| Random Forest | 4.068 min | 0.8124 |
-| XGBoost | 4.031 min | 0.8158 |
-| Tuned XGBoost | 4.009 min | 0.8178 |
+| Decision Tree | 11.278 | -0.4419 |
+| Random Forest | 4.068 | 0.8124 |
+| XGBoost | 4.031 | 0.8158 |
+| **Tuned XGBoost** | **4.009** | **0.8178** |
 
-### Final Selected Model: XGBoost
+Tuned XGBoost performed best, with a cross-validation RMSE of 3.96 minutes. It explains about 82% of the variation in delivery time on the test split.
 
-- **R² Score:** 0.8178
-- **RMSE:** 4.01 minutes
-- **Cross-validation RMSE:** 3.96 minutes
-- **Hyperparameter tuning:** RandomizedSearchCV
-- **Cross-validation folds:** 5
+**Best parameters:** `n_estimators=200`, `max_depth=6`, `learning_rate=0.05`, `subsample=0.8`, `colsample_bytree=1.0`, `reg_alpha=0`, `reg_lambda=1`
 
-The tuned XGBoost model explains approximately 81.78% of the variance in delivery duration on the evaluated test split.
+## App features
 
-These metrics were recorded during model development.
+- Enter partner, vehicle, order, distance, weather and traffic details
+- Festival and weekend options
+- Instant prediction from the trained model
+- Model performance dashboard
+- Light and dark themes
 
-## 🔧 Best Hyperparameters
+## Tech stack
 
-| Parameter | Value |
-|---|---:|
-| n_estimators | 200 |
-| max_depth | 6 |
-| learning_rate | 0.05 |
-| subsample | 0.8 |
-| colsample_bytree | 1.0 |
-| reg_alpha | 0 |
-| reg_lambda | 1 |
+Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-learn, XGBoost, Joblib, Streamlit, Jupyter Notebook, VS Code, Git and GitHub
 
-## 💻 Web Application Features
-
-- Interactive delivery time prediction.
-- Delivery partner and vehicle information.
-- Weather and traffic condition selection.
-- Distance-based estimation.
-- Festival and weekend indicators.
-- Light and dark theme support.
-- Model performance dashboard.
-- Real-time inference using the trained XGBoost model.
-
-## 🛠️ Tech Stack
-
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Data Analysis | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn |
-| Machine Learning | Scikit-learn, XGBoost |
-| Model Serialization | Joblib |
-| Web Application | Streamlit |
-| Development | Jupyter Notebook, VS Code |
-| Version Control | Git, GitHub |
-
-## 📁 Project Structure
+## Project structure
 
 ```
 Food-Delivery-Time-Prediction/
-│
 ├── .streamlit/
 │   └── config.toml
 ├── app.py
@@ -139,45 +67,21 @@ Food-Delivery-Time-Prediction/
 └── README.md
 ```
 
-## ⚡ Run Locally
-
-Install the required dependencies:
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-```
-
-Launch the Streamlit application:
-
-```bash
 python -m streamlit run app.py
 ```
 
-Open the local application in your browser and enter the delivery details to generate a prediction.
+## Future improvements
 
-## 🔮 Future Improvements
+- Add live weather and traffic data
+- Use road distance instead of straight-line distance
+- Add location-based estimation
+- Explain predictions using SHAP
+- Validate the model further and monitor its performance over time
 
-- Integrate real-time weather and traffic APIs.
-- Use actual road distance instead of straight-line distance.
-- Add location-based delivery estimation.
-- Implement model explainability using SHAP.
-- Improve model generalization through additional validation.
-- Monitor model performance over time.
+## Author
 
-## 📚 Key Learnings
-
-- Real-world data preprocessing.
-- Exploratory data analysis.
-- Feature engineering and categorical encoding.
-- Regression model evaluation.
-- Hyperparameter optimization.
-- Model serialization and inference.
-- End-to-end machine learning application development.
-
-## 👨‍💻 Author
-
-Developed as an end-to-end Machine Learning portfolio project.
-
-## ⭐ Support
-
-If you find this project useful, consider giving the repository a star!
+Adyut
