@@ -4,7 +4,9 @@ An end-to-end Machine Learning project that predicts food delivery time based on
 
 ## 🚀 Live Demo
 
-Coming soon — Streamlit Cloud deployment.
+Live Demo
+
+[Launch Food Delivery Time Predictor](https://food-delivery-time-prediction-zyuafm2wh5eimztskbrxgt.streamlit.app/)
 
 ## 📌 Project Overview
 
